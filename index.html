@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="gated">
+<head>
+<meta charset="utf-8">
+<title>יומן התקדמות</title>
+<meta name="claude:search" content="יומן התקדמות אישי בעברית לאייפון. מסמנים הרגלים יומיים כמו אימון, קריאה, לימוד ושינה, רושמים ניצחונות ומעקב מנטליות למסחר בשוק ההון לפי תאריך. עיצוב זכוכית שקופה (Liquid Glass) עם סרגלים צפים ואייקונים מצוירים לכל הרגל, ואחוז ההשלמה מוצג כגרף נרות בצבעים לפי רמה: נמוך, בינוני וגבוה. כולל לוח שנה, רצף ימים וסטטיסטיקה. דומה ליומן הרגלים ויומן מסחר.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" sizes="180x180" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="יומן התקדמות">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6F7;--card:#FFF;--up:#EFF1F3;--ink:#16191D;--sub:#4D545C;--mute:#69717A;--line:rgba(22,25,29,.1);--edge:rgba(22,25,29,.32);--acc:#2C5E8F;--on:#fff;--bad:#B3372F;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111214;--card:#1A1C1F;--up:#26292D;--ink:#ECEDEF;--sub:#ABB0B7;--mute:#8F959D;--line:rgba(236,237,239,.1);--edge:rgba(236,237,239,.34);--acc:#8FB6DC;--on:#0E1620;--bad:#E58A83;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111214;--card:#1A1C1F;--up:#26292D;--ink:#ECEDEF;--sub:#ABB0B7;--mute:#8F959D;--line:rgba(236,237,239,.1);--edge:rgba(236,237,239,.34);--acc:#8FB6DC;--on:#0E1620;--bad:#E58A83;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Hebrew","Noto Sans Hebrew",Arial,sans-serif;padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:560px;margin:0 auto;padding:12px 16px calc(112px + env(safe-area-inset-bottom,0px))}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+svg.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+svg.il{width:36px;height:36px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--sub)}
+.il .f{fill:color-mix(in srgb,currentColor 14%,transparent)}
+.on .il,.s .il{color:var(--acc)}.on .il .f,.s .il .f{fill:color-mix(in srgb,currentColor 24%,transparent)}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.m{font-variant-numeric:tabular-nums;unicode-bidi:isolate;direction:ltr}
+h1,h2,p{margin:0}
+h1{font-size:26px;line-height:1.25;font-weight:600;padding:8px 0 0}
+h2{font-size:17px;line-height:1.3;font-weight:600}
+section{margin-top:32px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sh .m{font-size:14px;color:var(--mute)}
+.sh button{font-size:14px;color:var(--acc);font-weight:500;padding:12px 0;margin:-12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px}
+.card>*+*{border-top:1px solid var(--line)}
+.cap{color:var(--mute);font-size:13px;margin-top:12px}
+.lead{color:var(--sub);margin-bottom:12px}.card>.lead{margin:0;padding:16px 0}
+.top{display:flex;align-items:center;justify-content:space-between}.top h1{font-size:18px;padding:0}.top p{font-size:14px;color:var(--mute)}
+.date{text-align:center}
+.nav{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;color:var(--sub)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 16px 16px;margin-top:12px}
+.now{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.big{font-size:56px;line-height:1.1;font-weight:500;letter-spacing:-.02em;flex:none}.big small{font-size:26px;color:var(--mute);margin-inline-start:2px}
+.now div{font-size:14px;color:var(--sub);text-align:end}.now b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
+.msg{color:var(--sub);font-size:15px;margin-top:4px}
+.chart{direction:ltr;position:relative;height:148px;margin-top:20px;font-size:12px;line-height:16px;color:var(--mute)}
+.plot{position:absolute;inset:8px 44px 28px 0}
+.g{position:absolute;left:0;right:0;border-top:1px solid var(--line)}.g.k{border-top:1px dashed var(--edge)}
+.g span{position:absolute;left:100%;top:-8px;padding-left:8px}
+.cs{position:absolute;inset:0;display:flex}.cs i{flex:1;position:relative}
+.cs b{position:absolute;left:24%;right:24%;border-radius:2px;background:var(--mute);border:1.5px solid var(--mute);min-height:4px}.cs b.dn{background:var(--card)}.cs b.now1{background:var(--acc);border-color:var(--acc);transform-origin:bottom}
+.ax{position:absolute;left:0;right:44px;bottom:0;display:flex;justify-content:space-between}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{position:relative;display:flex}.tile:last-child:nth-child(odd){grid-column:1/-1}
+.tile .tog{flex:1;min-height:112px;border-radius:14px;background:var(--card);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;text-align:start;transition:border-color .15s,background-color .15s}
+.tile.on .tog{border-color:color-mix(in srgb,var(--acc) 45%,transparent);background:color-mix(in srgb,var(--acc) 6%,var(--card))}
+.tl{display:flex;justify-content:space-between;align-items:flex-start;width:100%}
+.tile .nm{font-size:15px;line-height:1.3;font-weight:500;display:flex;flex-direction:column}.lb,.nm .m{font-size:13px;color:var(--mute);font-weight:400}
+.tile .del{position:absolute;bottom:2px;inset-inline-end:2px;margin:0}
+.box{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--edge);display:grid;place-items:center;flex:none}
+.box svg.ic{width:14px;height:14px;stroke-width:2.5;opacity:0}.on .box{background:var(--acc);border-color:var(--acc);color:var(--on)}.on .box svg{opacity:1}
+.row{display:flex;align-items:center}.row .tog{display:flex;align-items:center;gap:14px;flex:1;min-height:60px;padding:10px 0;text-align:start}.row .nm{flex:1;font-size:15px;line-height:1.35}.row .il{width:32px;height:32px}
+.ask{font-weight:500;margin-bottom:12px}
+.mood{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px}
+.mood button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0 8px;border-radius:8px;font-size:13px;color:var(--mute)}
+.mood .s{background:color-mix(in srgb,var(--acc) 10%,transparent);color:var(--ink);font-weight:500}
+.del{width:44px;height:44px;display:grid;place-items:center;color:var(--mute);margin-inline-end:-12px;flex:none}.del:active{color:var(--bad)}
+.seg{display:flex;gap:4px;background:var(--up);border-radius:10px;padding:4px}.seg button{flex:1;min-height:40px;font-size:15px;color:var(--sub);border-radius:6px}.seg button.s{background:var(--card);color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+textarea,input[type=text],select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;outline:none}
+textarea:focus,input:focus,select:focus{border-color:var(--acc)}
+::placeholder{color:var(--mute);opacity:1}
+textarea{min-height:96px;resize:vertical;display:block}
+.add{display:flex;gap:8px;margin-top:12px}.sh+.add{margin-top:0}.add select{width:auto;flex:none}
+.btn{border-radius:10px;background:var(--ink);color:var(--bg);font-weight:500;padding:0 16px;min-height:44px;flex:none}.btn.g2{background:var(--up);color:var(--ink)}.wide{width:100%;margin-top:8px}
+.btn:active,.tog:active,.nav:active{opacity:.7}
+.win{display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 0}.win>span{flex:1;overflow-wrap:anywhere}.win .il{width:28px;height:28px;color:var(--acc)}
+.day{font-size:14px;color:var(--mute);margin:24px 0 8px}
+.tabs{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px));z-index:5}
+.tabs div{display:flex;max-width:560px;margin:auto}.tabs button{flex:1;min-height:52px;color:var(--mute);font-size:12px;line-height:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.tabs button.a{color:var(--acc);font-weight:600}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.cal small{text-align:center;color:var(--mute);font-size:13px;padding-bottom:4px}
+.d{aspect-ratio:1;border-radius:8px;position:relative;font-size:15px;font-variant-numeric:tabular-nums;display:grid;place-items:center}
+.d.t{box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:600}
+.tri{width:0;height:0;border:solid transparent;border-width:0 4px 5px;border-bottom-color:currentColor;position:absolute;bottom:4px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.trio b{display:block;width:max-content;font-size:22px;line-height:1.3;font-weight:500}.trio span{font-size:13px;line-height:1.35;display:block;color:var(--sub)}
+.bars{direction:ltr;display:flex;gap:8px}.card>.bars{padding:16px 0}
+.bar{flex:1;text-align:center;font-size:13px;color:var(--mute)}.bar div{height:128px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;margin-bottom:8px;font-size:13px;line-height:24px;color:var(--sub);font-variant-numeric:tabular-nums}
+.bar i{display:block;width:20px;background:var(--edge);border-radius:4px;min-height:3px}.bar.n i{background:var(--acc)}.bar.n{color:var(--ink);font-weight:600}
+.hb{padding:14px 0}.hb>div{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}.hb .m{font-size:14px;color:var(--sub)}
+.pb{display:block;height:4px;border-radius:2px;background:var(--up);margin-top:10px;overflow:hidden}.pb i{display:block;height:100%;background:var(--acc)}
+.step{display:flex;align-items:center;flex:none;margin-inline-end:-12px}
+.rules{padding:0 16px;list-style:none;margin:0}.rules li{padding:12px 0;color:var(--sub);font-size:15px}
+.sws{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sw{width:40px;height:40px;border-radius:50%;border:4px solid var(--bg);box-shadow:0 0 0 1px var(--line)}.sw.s{box-shadow:0 0 0 2px var(--ink)}
+input[type=color]{width:44px;height:44px;padding:4px;border:1px solid var(--edge);border-radius:10px;background:none}
+.cols{display:flex;gap:8px;align-items:center;margin-top:8px}.cols select{width:auto;flex:none}
+.ed{padding:8px 0 16px}.ed input,.ed select{background:var(--up);border-color:transparent}
+.pk{width:44px;height:44px;border-radius:10px;background:var(--up);display:grid;place-items:center;flex:none}.pk .il{width:28px;height:28px}
+.pick{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}.pick button{height:48px;display:grid;place-items:center;border-radius:8px}.pick .s{background:color-mix(in srgb,var(--acc) 12%,transparent)}.pick .il{width:30px;height:30px}
+.days{display:flex;gap:4px;margin-top:8px}.days button{flex:1;min-height:40px;border-radius:8px;background:var(--up);color:var(--sub)}.days button.s{background:var(--acc);color:var(--on);font-weight:500}
+.lb{flex:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root{--bg:#E6EAEF;--card:rgba(255,255,255,.58);--up:rgba(30,45,65,.07);--mute:#58616B;--sub:#434B54;--line:rgba(22,25,29,.09);--glass:rgba(255,255,255,.42);--hi:#fff;--lo:rgba(255,255,255,.55);--sh:0 8px 28px rgba(30,45,65,.16);--pill:rgba(30,45,65,.1);--w1:#BDCCDB;--w2:#D5CFDA;--w3:#C5D6D6;--solid:#F7F8FA}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0E12;--card:rgba(255,255,255,.075);--up:rgba(255,255,255,.09);--sub:#B9BEC6;--mute:#9CA2AB;--line:rgba(255,255,255,.1);--glass:rgba(38,42,49,.5);--hi:rgba(255,255,255,.34);--lo:rgba(255,255,255,.1);--sh:0 8px 28px rgba(0,0,0,.42);--pill:rgba(255,255,255,.15);--w1:#34465A;--w2:#3B3A4B;--w3:#2A3D40;--solid:#1C1F24}}
+:root[data-theme="dark"]{--bg:#0C0E12;--card:rgba(255,255,255,.075);--up:rgba(255,255,255,.09);--sub:#B9BEC6;--mute:#9CA2AB;--line:rgba(255,255,255,.1);--glass:rgba(38,42,49,.5);--hi:rgba(255,255,255,.34);--lo:rgba(255,255,255,.1);--sh:0 8px 28px rgba(0,0,0,.42);--pill:rgba(255,255,255,.15);--w1:#34465A;--w2:#3B3A4B;--w3:#2A3D40;--solid:#1C1F24}
+html{background:var(--bg)}body{background:none}
+body::before{inset:0;height:auto;z-index:-1;background:radial-gradient(90% 46% at 88% 4%,var(--w1),transparent 72%),radial-gradient(80% 44% at 4% 46%,var(--w2),transparent 72%),radial-gradient(95% 44% at 82% 96%,var(--w3),transparent 72%),var(--bg)}
+main{padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))}
+.card,.hero,.mood,.cal,.tile .tog{border:0;border-radius:26px;background:var(--card);box-shadow:inset 0 1px 0 var(--lo),inset 0 0 0 .5px var(--lo),0 1px 2px rgba(0,0,0,.04)}
+.hero{padding:20px 20px 16px}.card{padding:0 18px}.rules{padding:0 18px}
+.tabs,.top .nav,.date,.btn.g2{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);box-shadow:inset 1px 1px 1px -.5px var(--hi),inset -1px -1px 1px -.5px var(--hi),inset 0 0 10px var(--lo),var(--sh)}
+.top{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:4;gap:8px}
+.top .nav{width:48px;height:48px;border-radius:50%;color:var(--ink)}
+.date{border-radius:26px;padding:4px 24px 5px}.top h1{font-size:17px;line-height:22px}.top p{font-size:13px;line-height:18px;color:var(--sub)}
+.tabs{inset:auto 12px calc(12px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;border:0;border-radius:34px;padding:4px}
+.tabs div{position:relative}.tabs button{min-height:56px;font-size:11px;line-height:14px;color:var(--sub);border-radius:30px;position:relative}.tabs button svg{width:22px;height:22px}
+.tabs i{position:absolute;top:0;bottom:0;width:20%;inset-inline-start:calc(var(--x)*20%);border-radius:30px;background:var(--pill);box-shadow:inset 1px 1px 1px -.5px var(--lo),inset -1px -1px 1px -.5px var(--lo)}
+.tile .tog{padding:16px;min-height:116px}.tile.on .tog{background:color-mix(in srgb,var(--acc) 15%,var(--card))}
+.tile .tog,.top .nav,.btn,.mood button,.row .tog{transition:transform .2s cubic-bezier(.22,1,.36,1),background-color .2s}
+.tile .tog:active,.btn:active{transform:scale(.97);opacity:1}.top .nav:active{transform:scale(1.1);opacity:1}
+.mood button{border-radius:20px}.mood .s,.pick .s{background:var(--pill)}
+.seg{border-radius:26px;background:var(--up)}.seg button{border-radius:22px}.seg button.s{background:var(--glass);box-shadow:inset 1px 1px 1px -.5px var(--hi),inset -1px -1px 1px -.5px var(--hi),0 2px 8px rgba(0,0,0,.12)}
+textarea{border-radius:22px;padding:14px 16px}input[type=text],select{border-radius:22px;padding:10px 16px}select{-webkit-appearance:none;appearance:none}
+textarea,input[type=text],select{border-color:transparent;box-shadow:inset 0 0 0 .5px var(--lo)}
+.ed input{padding-inline:14px}select,.ed select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808890' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 10 4-4 4 4M8 14l4 4 4-4'/%3E%3C/svg%3E");background-size:16px;background-repeat:no-repeat;background-position:left 10px center;padding-inline:14px 32px}[dir=ltr] select{background-position:right 10px center}.btn{border-radius:22px;padding:0 20px}.pk,.days button{border-radius:14px}.d{border-radius:14px}
+.sw{border-color:transparent;background-clip:padding-box}
+.cs b.dn{background:transparent}
+@media (prefers-reduced-transparency:reduce){.tabs,.top .nav,.date,.btn.g2{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
+:root{--c1:#C4574A;--c2:#C9963A;--c3:#3E8E6B;--t1:color-mix(in oklab,var(--c1) 76%,#000);--t2:color-mix(in oklab,var(--c2) 76%,#000);--t3:color-mix(in oklab,var(--c3) 76%,#000);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--t1:color-mix(in oklab,var(--c1) 76%,#fff);--t2:color-mix(in oklab,var(--c2) 76%,#fff);--t3:color-mix(in oklab,var(--c3) 76%,#fff);}}
+:root[data-theme="dark"]{--t1:color-mix(in oklab,var(--c1) 76%,#fff);--t2:color-mix(in oklab,var(--c2) 76%,#fff);--t3:color-mix(in oklab,var(--c3) 76%,#fff);}
+.l1{--c:var(--c1);--t:var(--t1)}.l2{--c:var(--c2);--t:var(--t2)}.l3{--c:var(--c3);--t:var(--t3)}
+.big.lv,.lv.x{color:var(--t)}.big.lv small{color:inherit}
+.cs b.lv{background:var(--c);border-color:var(--c);opacity:.6}.cs b.lv.dn{background:transparent}.cs b.lv.now1{opacity:1}
+.bar.lv i,.pb.lv i{background:var(--c)}.bar.lv div{color:var(--t)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:13px;color:var(--sub)}.leg span{display:flex;align-items:center;gap:6px}.leg i,.lvr i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.lvr{display:flex;align-items:center;gap:12px;min-height:64px}.lvr span{flex:1}.lvr small{display:block;font-size:13px;color:var(--mute)}
+:root{--w4:#DCD3C4;--w5:#B4C2D6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--w4:#443B33;--w5:#27415C}}
+:root[data-theme="dark"]{--w4:#443B33;--w5:#27415C}
+body::before{background:var(--bg)!important;z-index:-2}
+#wall{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+#wall i{position:absolute;width:150vmax;max-width:1100px;aspect-ratio:1;border-radius:50%;margin:-75vmax 0 0 -75vmax;left:50%;top:50%;will-change:transform,opacity}
+@media (min-width:734px),(min-height:734px){#wall i{width:min(96vmax,1100px);margin:calc(min(96vmax,1100px)/-2) 0 0 calc(min(96vmax,1100px)/-2)}}
+:root{--c1:#D9735B;--c2:#8C95A0;--c3:#2E8C93;--acc:#24282D;--on:#fff;--w1:#CDD1D7;--w2:#DDD8D2;--w3:#C9CED2;--bg:#EDEEF0;--w4:#CFC9C0;--w5:#C3C8CF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c1:#E58A72;--c2:#A3ABB5;--c3:#4FB3BA;--acc:#EDEDEF;--on:#111;--w1:#343A43;--w2:#2C2A30;--w3:#2B3236;--bg:#08090A;--w4:#35322E;--w5:#2B323B}}
+:root[data-theme="dark"]{--c1:#E58A72;--c2:#A3ABB5;--c3:#4FB3BA;--acc:#EDEDEF;--on:#111;--w1:#343A43;--w2:#2C2A30;--w3:#2B3236;--bg:#08090A;--w4:#35322E;--w5:#2B323B}
+body{font-family:Heebo,-apple-system,Arial,sans-serif}.big{font-weight:700;letter-spacing:-.01em}.trio b,.bar div,.now b,h1,.btn{font-weight:700}.top h1{font-weight:700}.tabs button{font-weight:400}.tabs button.a{font-weight:500}.seg button.s,.d.t,.bar.n{font-weight:700}.tile .nm,.row .nm{font-weight:400}h2{font-weight:400;color:var(--mute);font-size:16px}
+.gated #app,.gated #tabs{display:none}
+.gate{position:fixed;inset:0;display:none;align-items:center;padding:64px 24px 40px;z-index:20}.gated .gate{display:flex}
+.gate .panel{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);box-shadow:inset 1px 1px 1px -.5px var(--hi),inset -1px -1px 1px -.5px var(--hi),inset 0 0 10px var(--lo),var(--sh);border-radius:34px;padding:36px 24px 24px;width:100%;max-width:400px;margin:auto;text-align:center}
+.gate h1{font-size:28px;padding:0}.gate p{color:var(--sub);margin-top:6px}.gate .err{color:var(--bad);font-size:14px;min-height:0}.gate .err:empty{display:none}
+.gate .ico{width:88px;height:88px;border-radius:22px;overflow:hidden;margin:0 auto 24px;box-shadow:var(--sh)}.gate .ico svg{display:block;width:100%;height:100%}
+.gate .go{width:100%;min-height:52px;border-radius:26px;font-size:17px;margin-top:28px}.gate .go:disabled{opacity:.5}
+.gate .alt{display:block;width:100%;min-height:44px;margin-top:8px;color:var(--sub);font-size:15px}
+.acr{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 0}.acr>span{flex:1;overflow-wrap:anywhere}.acr small{display:block;font-size:13px;color:var(--mute)}
+.sww{width:52px;height:32px;border-radius:16px;background:var(--edge);position:relative;flex:none;transition:background-color .2s}.sww::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.sww.s{background:var(--c3)}.sww.s::after{transform:translateX(-20px)}[dir=ltr] .sww.s::after{transform:translateX(20px)}
+</style>
+</head>
+<body>
+<div id="wall" aria-hidden="true"><i style="background:radial-gradient(closest-side,var(--w1),transparent)"></i><i style="background:radial-gradient(closest-side,var(--w2),transparent)"></i><i style="background:radial-gradient(closest-side,var(--w3),transparent)"></i><i style="background:radial-gradient(closest-side,var(--w4),transparent)"></i><i style="background:radial-gradient(closest-side,var(--w5),transparent)"></i></div>
+<main id="app"></main>
+<nav class="tabs" id="tabs"></nav>
+<template id="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs><linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2F36"/><stop offset="1" stop-color="#101215"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#b2)"/><path d="M250 540 430 716 790 300" fill="none" stroke="#fff" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/><circle cx="790" cy="300" r="78" fill="#4FB3BA"/></svg></template>
+<div class="gate" id="gate"></div>
+<script>
+var K='pj1',S=null;
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.habits){S={habits:[
+{id:'h1',n:'אימון',i:'🏋️',c:'d'},{id:'h2',n:'ארוחה מזינה',i:'🥗',c:'d'},{id:'h3',n:'לימוד',i:'🧠',c:'d'},{id:'h4',n:'קריאת ספר',i:'📖',c:'d'},{id:'h5',n:'שינה טובה',i:'😴',c:'d'},{id:'h6',n:'שתיית מים',i:'💧',c:'d'},{id:'h7',n:'מדיטציה או נשימות',i:'🧘',c:'d'},
+{id:'t1',n:'הכנה לפני פתיחת המסחר',i:'🗒️',c:'t'},{id:'t2',n:'עמדתי בתוכנית המסחר',i:'🎯',c:'t'},{id:'t3',n:'כיבדתי סטופ ולא הזזתי אותו',i:'🛑',c:'t'},{id:'t4',n:'בלי רדיפה אחרי מניה (FOMO)',i:'🧊',c:'t'},{id:'t5',n:'בלי נקמה אחרי הפסד',i:'🧯',c:'t'},{id:'t6',n:'גודל פוזיציה לפי הכלל',i:'⚖️',c:'t'},{id:'t7',n:'סקירת סוף יום וצילום עסקאות',i:'📸',c:'t'}],log:{}}}
+S.set=S.set||{lang:'he',theme:'auto',acc:''};S.goals=S.goals||[];var cur=new Date(),tab='today',edit=false,mo=new Date(),G=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+var Q=['מה הייתה ההחלטה הכי טובה שלי היום, בלי קשר לתוצאה?','איזה רגש הניע את העסקה האחרונה שלי?','האם הייתי נכנס לעסקה הזאת אם הפסדתי הרגע?','איפה סטיתי מהתוכנית, ומה היה הטריגר?','מה אני מרגיש כרגע בגוף: מתח, מהירות, חוסר סבלנות?','איזו הזדמנות דילגתי עליה כי הייתי זהיר מדי, והאם זו הייתה טעות?','מה אני אסיר תודה עליו מהמסחר היום?'];
+var T=['התהליך קודם לתוצאה: עסקה טובה יכולה להפסיד, ועסקה גרועה יכולה להרוויח.','לא חייבים לסחור כל יום. המתנה לסטאפ שלך היא פוזיציה.','הפסד קטן שנחתך בזמן הוא ניצחון משמעת.','אחרי שני הפסדים רצופים: הפסקה של 10 דקות לפני העסקה הבאה.','אם הלב דופק מהר, מקטינים גודל או יוצאים מהמסך.','השוק יהיה פתוח גם מחר. ההון שלך צריך להיות שם איתו.','מסחר הוא משחק של אלפי עסקאות, לא של עסקה אחת.'];
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function get(k){return S.log[k]||{done:[],mood:0,wins:[],note:'',rf:''}}
+function wr(k){return S.log[k]||(S.log[k]={done:[],mood:0,wins:[],note:'',rf:''})}
+function kd(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function wkStart(d){var x=new Date(d);x.setDate(x.getDate()-x.getDay());x.setHours(0,0,0,0);return x}
+function isDone(h,k){var l=S.log[k];return !!l&&l.done.indexOf(h.id)>-1}
+function due(h,d){var s=h.s||{m:'d'};if(s.m==='d'||isDone(h,iso(d)))return true;if(s.m==='w')return (s.d||[]).indexOf(d.getDay())>-1;var c=0,x=wkStart(d),e=new Date(d);e.setHours(0,0,0,0);while(x<e){if(isDone(h,iso(x)))c++;x.setDate(x.getDate()+1)}return c<(s.n||3)}
+function wk(h,d){var c=0,x=wkStart(d),e=new Date(d);e.setHours(0,0,0,0);for(;x<=e;x.setDate(x.getDate()+1))if(isDone(h,iso(x)))c++;return c}
+function pct(k){if(!S.log[k])return 0;var d=kd(k),n=0,m=0;S.habits.forEach(function(h){if(due(h,d)){m++;if(isDone(h,k))n++}});return m?n/m:0}
+function hSet(id,m){S.habits.forEach(function(h){if(h.id===id){h.s=h.s||{};h.s.m=m;if(m==='w'&&!(h.s.d&&h.s.d.length))h.s.d=[1,3,5];if(m==='n'&&!h.s.n)h.s.n=3}});save();render()}
+function dayTog(id,i){S.habits.forEach(function(h){if(h.id===id){var d=h.s.d=h.s.d||[],j=d.indexOf(i);j>-1?d.splice(j,1):d.push(i)}});save();render()}
+function nSet(id,v){S.habits.forEach(function(h){if(h.id===id){h.s=h.s||{m:'n'};h.s.n=Math.max(1,Math.min(7,+v||1))}});save()}
+function ago(n){var d=new Date();d.setDate(d.getDate()-n);return d}
+function dayIdx(d){return Math.floor(d.getTime()/864e5)}
+function shift(n){cur.setDate(cur.getDate()+n);render()}
+function toggle(id){var l=wr(iso(cur)),i=l.done.indexOf(id);i>-1?l.done.splice(i,1):l.done.push(id);save();render()}
+function setMood(n){var l=wr(iso(cur));l.mood=l.mood===n?0:n;save();render()}
+function note(v){wr(iso(cur)).note=v;save()}
+function rf(v){wr(iso(cur)).rf=v;save()}
+function addWin(){var el=document.getElementById('wi'),v=el.value.trim();if(!v)return;wr(iso(cur)).wins.push(v);save();render()}
+function delWin(k,i){S.log[k].wins.splice(i,1);save();render()}
+function addHabit(){var v=document.getElementById('hn').value.trim();if(!v)return;S.habits.push({id:'x'+Date.now(),n:v,i:document.getElementById('hc').value==='t'?'📈':'⭐',c:document.getElementById('hc').value});save();render()}
+function delHabit(id){S.habits=S.habits.filter(function(h){return h.id!==id});save();render()}
+function pick(k){var p=k.split('-');cur=new Date(+p[0],+p[1]-1,+p[2]);tab='today';render();window.scrollTo(0,0)}
+function mshift(n){mo.setMonth(mo.getMonth()+n);render()}
+var QE=['What was my best decision today, regardless of the outcome?','What emotion drove my last trade?','Would I take this trade if I had just lost?','Where did I deviate from the plan, and what triggered it?','What do I feel in my body right now: tension, rush, impatience?','Which setup did I skip out of excess caution, and was that a mistake?','What am I grateful for from today\'s trading?'];
+var TE=['Process before outcome: a good trade can lose, a bad trade can win.','You don\'t have to trade every day. Waiting for your setup is a position.','A small loss cut on time is a discipline win.','After two losses in a row: a 10-minute break before the next trade.','If your heart is racing, cut size or step away from the screen.','The market will be open tomorrow. Your capital needs to be there too.','Trading is a game of thousands of trades, not of one trade.'];
+var EN={'תדירות':'Frequency','כל יום':'Every day','ימים קבועים בשבוע':'Specific weekdays','מספר פעמים בשבוע':'Times per week','פעמים בשבוע':'times per week','השבוע':'this week','היום':'Today','יומן':'Calendar','ניצחונות':'Wins','סטטיסטיקה':'Stats','הגדרות':'Settings','איך אני מרגיש היום?':'How do I feel today?','הרגלים יומיים':'Daily habits','עריכה':'Edit','סיום':'Done','מנטליות מסחר 📈':'Trading mindset 📈','שאלת רפלקציה':'Reflection question','ניצחונות היום 🏆':'Today\'s wins 🏆','הוסף':'Add','הערות':'Notes','הרגל חדש':'New habit','יומי':'Daily','מסחר':'Trading','הוסף הרגל':'Add habit','התשובה שלי…':'My answer…','למשל: עמדתי בתוכנית גם אחרי הפסד':'e.g. Stuck to my plan even after a loss','מחשבות, לקחים, מה לשפר מחר…':'Thoughts, lessons, what to improve tomorrow…','שם ההרגל':'Habit name','לחיצה על יום פותחת אותו':'Tap a day to open it','ככל שהצבע חזק יותר, השלמת יותר הרגלים באותו יום. ★ מסמן יום עם ניצחון.':'Stronger color means more habits done that day. ★ marks a day with a win.','היכל הניצחונות 🏆':'Hall of wins 🏆','עדיין אין ניצחונות. הוסף את הראשון במסך היום.':'No wins yet. Add your first on the Today screen.','ניצחונות שתועדו':'Wins logged','התקדמות':'Progress','ימים רצופים (60% ומעלה)':'Day streak (60%+)','ממוצע השלמה, 30 ימים':'Avg. completion, 30 days','משמעת מסחר, 30 ימים':'Trading discipline, 30 days','ניצחונות ב־30 ימים':'Wins in 30 days','7 הימים האחרונים':'Last 7 days','לפי הרגל (30 ימים)':'By habit (30 days)','רעיונות מנטליים לשוק ההון':'Mindset ideas for the market','• כלל שני ההפסדים: אחרי שניים רצופים עוצרים.':'• Two-loss rule: stop after two in a row.','• הגבלת הפסד יומי שנקבעה מראש, ומכבדים אותה.':'• A daily loss limit set in advance, and you respect it.','• כתיבת סיבת הכניסה לפני הלחיצה על הכפתור.':'• Write the reason for entry before clicking the button.','• דירוג איכות ביצוע (1 עד 5) לכל עסקה, בנפרד מהרווח.':'• Rate execution quality (1 to 5) per trade, separate from profit.','• לא מסתכלים על הרווח והפסד בזמן אמת בעסקה פתוחה.':'• Don\'t watch live P&L on an open trade.','• שגרת פתיחה: נשימות, סקירת תוכנית, בדיקת מצב רוח.':'• Opening routine: breathing, plan review, mood check.','מתוך':'of','הושלמו':'done','אימון':'Workout','ארוחה מזינה':'Nutritious meal','לימוד':'Study','קריאת ספר':'Reading','שינה טובה':'Good sleep','שתיית מים':'Drinking water','מדיטציה או נשימות':'Meditation or breathing','הכנה לפני פתיחת המסחר':'Pre-market prep','עמדתי בתוכנית המסחר':'Stuck to the trading plan','כיבדתי סטופ ולא הזזתי אותו':'Respected my stop','בלי רדיפה אחרי מניה (FOMO)':'No chasing (FOMO)','בלי נקמה אחרי הפסד':'No revenge trading','גודל פוזיציה לפי הכלל':'Position size by the rules','סקירת סוף יום וצילום עסקאות':'End-of-day review and trade screenshots','יום מושלם. כל הכבוד על העקביות.':'Perfect day. Great consistency.','יום חזק. ממשיכים בקצב.':'Strong day. Keep the pace.','התחלה טובה, כל סימון הוא התקדמות.':'Good start, every check is progress.','יום חדש, אפשר להתחיל מדבר אחד קטן.':'A new day, start with one small thing.','שפה':'Language','מצב תצוגה':'Appearance','אוטומטי':'Auto','בהיר':'Light','כהה':'Dark','צבע ראשי':'Accent color','ברירת מחדל':'Default','יעדים אישיים':'Personal goals','יעדים':'Goals','נוכחי / יעד / יחידה':'Current / target / unit','כותרת היעד':'Goal title','יעד':'Target','יחידה':'Unit','הוסף יעד':'Add goal','הרגלים':'Habits','שמות, אימוג׳י וקטגוריה':'Names, emoji and category'};
+function L(){return S.set.lang==='en'}
+function LOC(){return L()?'en-US':'he-IL'}
+function t(s){return L()&&EN[s]?EN[s]:s}
+function tr(){if(!L())return;var w=document.createTreeWalker(document.getElementById('app').parentNode,4),n,a=[];while(n=w.nextNode())a.push(n);a.forEach(function(n){var p=n.parentNode.tagName;if(p==='SCRIPT'||p==='TEXTAREA'||p==='STYLE')return;var v=n.nodeValue.trim();if(EN[v])n.nodeValue=n.nodeValue.replace(v,EN[v])});document.querySelectorAll('[placeholder]').forEach(function(e){var p=e.getAttribute('placeholder');if(EN[p])e.setAttribute('placeholder',EN[p])})}
+function setS(k,v){S.set[k]=v;save();applySet();render()}
+function hEd(id,f,v){S.habits.forEach(function(h){if(h.id===id)h[f]=v});save()}
+function gEd(id,f,v){S.goals.forEach(function(g){if(g.id===id)g[f]=(f==='c'||f==='n')?(+v||0):v});save()}
+function gDel(id){S.goals=S.goals.filter(function(g){return g.id!==id});save();render()}
+function gAdj(id,d){S.goals.forEach(function(g){if(g.id===id)g.c=Math.max(0,g.c+d)});save();render()}
+function addGoal(){var v=function(i){return document.getElementById(i).value.trim()},ti=v('gt');if(!ti)return;S.goals.push({id:'g'+Date.now(),t:ti,c:0,n:+v('gn')||1,u:v('gu')});save();render()}
+Object.assign(EN,{'לפי האייפון':'Match iPhone','אחוז נמוך':'Low','בינוני':'Medium','גבוה':'High','צבעים לפי אחוז':'Colors by percentage','חזרה לצבעי ברירת המחדל':'Reset to default colors','כל נר הוא יום: מלא בעלייה, חלול בירידה. הנר האחרון הוא היום הנבחר.':'Each candle is a day: filled when up, hollow when down. The last one is the selected day.','הצבע מציין את אחוז ההשלמה באותו יום. המשולש מסמן יום עם ניצחון.':'The color shows that day\'s completion. The triangle marks a day with a win.','כל נר הוא יום: מלא בעלייה, חלול בירידה. הנר הצבעוני הוא היום הנבחר.':'Each candle is a day: filled when up, hollow when down. The colored one is the selected day.','ככל שהצבע חזק יותר, הושלמו יותר הרגלים. המשולש מסמן יום עם ניצחון.':'Stronger color means more habits done. The triangle marks a day with a win.','ברצף, 60% ומעלה':'in a row, 60% or more','ימים':'days','יום אחד':'day','ממוצע, 30 ימים':'average, 30 days','משמעת מסחר':'trading discipline','ניצחונות, 30 ימים':'wins, 30 days','למשל: עמדתי בתוכנית':'e.g. Stuck to my plan','הוספה':'Add','הוספת הרגל':'Add habit','הוספת יעד':'Add goal','מנטליות מסחר':'Trading mindset','ניצחונות היום':'Today\'s wins','אורך הפס מציין כמה הרגלים הושלמו באותו יום. המשולש מסמן יום עם ניצחון.':'The bar shows how many habits were done that day. The triangle marks a day with a win.','עדיין אין ניצחונות. אפשר להוסיף את הראשון במסך היום.':'No wins yet. Add the first one on the Today screen.','שם, אייקון, קטגוריה ותדירות':'Name, icon, category and frequency','בחירת אייקון':'Choose icon','מול אתמול':'vs yesterday','קשה':'Hard','נמוך':'Low','סביר':'Okay','טוב':'Good','מצוין':'Great','יום הבא':'Next day','יום קודם':'Previous day','חודש הבא':'Next month','חודש קודם':'Previous month','מחיקה':'Delete','יום מושלם. כל ההרגלים הושלמו.':'Perfect day. Every habit done.','כל יום':'Every day'});
+var MD=['קשה','נמוך','סביר','טוב','מצוין'];
+var P={today:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',hist:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',wins:'<path d="M5 21V4h13l-3 4.500 3 4.500H5"/>',stats:'<path d="M4 4v16h16M8 15l4-5 3 3 5-7"/>',set:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',next:'<path d="m9 5 7 7-7 7"/>',prev:'<path d="m15 5-7 7 7 7"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',ok:'<path d="m5 12.500 4.500 4.500L19 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>'};
+var IL={
+gym:'<rect class="f" x="6.500" y="8" width="5" height="16" rx="2"/><rect class="f" x="20.500" y="8" width="5" height="16" rx="2"/><path d="M11.500 16h9M3.500 12.500v7M28.500 12.500v7"/>',
+food:'<path class="f" d="M4 16h24a12 11 0 0 1-24 0z"/><path d="M11 16c-2-5 1-9 5-10 1.500 4 .5 8-2 10M18 16c0-4 3-7 7-7 .3 3-.7 5.500-3 7M11.500 28h9"/>',
+study:'<path class="f" d="M16 6.500 2.500 12.500 16 18.500l13.500-6z"/><path d="M8 15.500v6.500c4 3.500 12 3.500 16 0v-6.500M28 13.500V22"/>',
+book:'<path class="f" d="M16 9C12.500 6.500 8.500 6 4 7v17.500c4.500-1 8.500-.5 12 2z"/><path d="M16 9c3.500-2.500 7.500-3 12-2v17.500c-4.500-1-8.500-.5-12 2M7.500 12c2-.2 3.500.1 5 .8M7.500 16.500c2-.2 3.500.1 5 .8M24.500 12c-2-.2-3.500.1-5 .8M24.500 16.500c-2-.2-3.500.1-5 .8"/>',
+sleep:'<path class="f" d="M25.500 19.500A11 11 0 1 1 13 6a9 9 0 0 0 12.500 13.500z"/><path d="M19 5.500h5l-5 6h5M26 12h3l-3 3.500h3"/>',
+water:'<path d="M8 4.500h16L22 27.500H10z"/><path class="f" d="M8.800 14c2.400-2 4.800 1.800 7.200 0s4.800-1.800 7.200 0L22 27.500H10z"/>',
+calm:'<circle cx="16" cy="6.500" r="3"/><path class="f" d="M16 12.500c-4 0-5 3-5 9h10c0-6-1-9-5-9z"/><path d="M11.300 15.500C8.500 17 7.500 19.500 5.500 22M20.700 15.500c2.800 1.500 3.800 4 5.800 6.500M4.500 26.500c5-5 18-5 23 0-5.500 1.500-17.500 1.500-23 0z"/>',
+plan:'<rect class="f" x="6.500" y="6" width="19" height="22" rx="2.500"/><path d="M12 6V4h8v4h-8zM10.500 14l1.500 1.500 2.500-3M18 14h4M10.500 21l1.500 1.500 2.500-3M18 21h4"/>',
+target:'<circle cx="14.500" cy="17.500" r="11"/><circle class="f" cx="14.500" cy="17.500" r="6"/><path d="M14.500 17.500 25 7M25 7V3l4 0M25 7h4V3z"/>',
+stop:'<path class="f" d="M11.200 4.500h9.600l6.700 6.700v9.600l-6.700 6.700h-9.600l-6.700-6.700v-9.600z"/><path d="M10.500 16h11"/>',
+wait:'<path d="M8.500 4.500h15M8.500 27.500h15M10.500 4.500c0 6.500 4 8 5.500 11.500-1.500 3.500-5.500 5-5.500 11.500M21.500 4.500c0 6.500-4 8-5.500 11.500 1.500 3.500 5.500 5 5.500 11.500"/><path class="f" d="M12 27.500c.3-3 2-4 4-5.500 2 1.500 3.700 2.500 4 5.500z"/>',
+shield:'<path class="f" d="m16 3.500 10.500 4V16c0 6-4.300 10-10.500 12.500C9.800 26 5.500 22 5.500 16V7.500z"/><path d="m11.500 16 3.200 3.200 5.800-6.400"/>',
+scale:'<path d="M16 4.500v23M10.500 27.500h11M6.500 9l9.500-2 9.500 2"/><path class="f" d="m2.500 19 4-10 4 10a4 3.500 0 0 1-8 0zM21.500 19l4-10 4 10a4 3.500 0 0 1-8 0z"/>',
+review:'<path d="M12 25.500H4.500v-20h22V11M8.500 18l4-5 3 2"/><circle class="f" cx="20.500" cy="18.500" r="5.500"/><path d="m24.500 22.500 4.500 4.500"/>',
+candles:'<rect class="f" x="4.500" y="13" width="5" height="10" rx="1"/><rect class="f" x="13.500" y="8" width="5" height="11" rx="1"/><rect class="f" x="22.500" y="6" width="5" height="9" rx="1"/><path d="M7 9.500V13M7 23v4M16 4.500V8M16 19v4.500M25 3.500V6M25 15v5"/>',
+star:'<path class="f" d="m16 4.500 3.600 7.400 8 1.100-5.800 5.700 1.400 8.100-7.200-3.900-7.200 3.900 1.400-8.100L4.400 13l8-1.100z"/>',
+heart:'<path class="f" d="M16 27C8 21 4 17 4 11.500 4 5.500 12.500 3.500 16 10c3.500-6.500 12-4.500 12 1.500C28 17 24 21 16 27z"/>',
+pen:'<path class="f" d="m6 26 1.500-6.500L21 6l5 5-13.500 13.500z"/><path d="m18 9 5 5M17 27.500h10"/>',
+coin:'<ellipse class="f" cx="16" cy="9" rx="10" ry="4"/><path d="M6 9v7c0 2.200 4.500 4 10 4s10-1.800 10-4V9M6 16v7c0 2.200 4.500 4 10 4s10-1.800 10-4v-7"/>',
+sun:'<circle class="f" cx="16" cy="16" r="5.500"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3M7.500 7.500l2 2M22.500 22.500l2 2M24.500 7.500l-2 2M9.500 22.500l-2 2"/>',
+cup:'<path class="f" d="M5.500 12h17v8a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7z"/><path d="M22.500 14.500H25a3.500 3.500 0 0 1 0 7h-2.800M11 8c-1.500-1.500 1.500-2.500 0-4.500M17 8c-1.500-1.500 1.500-2.500 0-4.500"/>',
+clock:'<circle class="f" cx="16" cy="16" r="11.500"/><path d="M16 9v7l4.500 3"/>',
+run:'<path class="f" d="M4 13.500c3 1.500 5.500.5 7-3.500l8 7.500c2 1.800 8.500 1 9 5.500H6c-2.500 0-3-6-2-9.500z"/><path d="M4.500 27h23M14 13l-2 2M17 15.800l-2 2"/>',
+flag:'<path class="f" d="M8 5h17l-4 5.500 4 5.500H8z"/><path d="M8 3.500v25"/>'};
+[['M11 22c2.500-3.500 7.500-3.500 10 0'],['M11.500 21c2.500-1.800 6.500-1.800 9 0'],['M11.500 20.500h9'],['M11.500 19.500c2.500 2.200 6.500 2.200 9 0'],['M10.500 18.500c2 5.500 9 5.500 11 0z']].forEach(function(p,i){IL['f'+i]='<circle class="f" cx="16" cy="16" r="11.500"/><path d="M12 12.500v1M20 12.500v1'+(i===0?'M10.500 10l2.500 1M21.500 10 19 11':'')+p[0]+'"/>'});
+var EM={'🏋️':'gym','🥗':'food','🧠':'study','📖':'book','😴':'sleep','💧':'water','🧘':'calm','🗒️':'plan','🎯':'target','🛑':'stop','🧊':'wait','🧯':'shield','⚖️':'scale','📸':'review','📈':'candles','⭐':'star'},pk=null;
+function il(n){return '<svg class="il" viewBox="0 0 32 32" aria-hidden="true">'+IL[n]+'</svg>'}
+function ik(h){return IL[h.k]?h.k:EM[h.i]||'star'}
+function setIc(id,k){hEd(id,'k',k);pk=null;render()}
+function C(x){return '<div class="card">'+x+'</div>'}
+var LV=['#C4574A','#C9963A','#3E8E6B'],LN=['נמוך','בינוני','גבוה'],LR=['0–29%','30–59%','60–100%'];
+function lv(p){p=Math.round(p*100);return 'lv l'+(p<30?1:p<60?2:3)}
+function legend(){return '<div class="leg">'+LN.map(function(n,i){return '<span class="l'+(i+1)+'"><i></i>'+t(n==='נמוך'?'אחוז נמוך':n)+' '+m(LR[i])+'</span>'}).join('')+'</div>'}
+function setLv(i,c){S.set.lv=(S.set.lv||[null,null,null]).slice();S.set.lv[i]=c;save();applySet();render()}
+function rstLv(){delete S.set.lv;save();applySet();render()}
+function ic(n){return '<svg class="ic'+(n==='next'||n==='prev'?' flip':'')+'" viewBox="0 0 24 24" aria-hidden="true">'+P[n]+'</svg>'}
+function del(c){return '<button class="del" aria-label="'+t('מחיקה')+'" onclick="'+c+'">'+ic('x')+'</button>'}
+function m(s){return '<span class="m">'+s+'</span>'}
+function sec(title,side,body){return '<section><div class="sh"><h2>'+title+'</h2>'+(side||'')+'</div>'+body+'</section>'}
+function bar(p){return '<span class="pb '+lv(p)+'"><i style="width:'+p*100+'%"></i></span>'}
+function head(a,b,fn,pl,nl){return '<div class="top"><button class="nav" onclick="'+fn+'(-1)" aria-label="'+t(pl)+'">'+ic('prev')+'</button><div class="date"><h1>'+a+'</h1><p>'+b+'</p></div><button class="nav" onclick="'+fn+'(1)" aria-label="'+t(nl)+'">'+ic('next')+'</button></div>'}
+function badge(h){var s=h.s;return !s||s.m!=='n'?'':m(wk(h,cur)+'/'+(s.n||3))+'<span class="lb">'+t('השבוע')+'</span>'}
+function sched(x){var s=x.s||{m:'d'},o=function(v,l){return '<option value="'+v+'"'+(s.m===v?' selected':'')+'>'+l+'</option>'},r='<div class="cols"><span class="lb">תדירות</span><select onchange="hSet(\''+x.id+'\',this.value)">'+o('d','כל יום')+o('w','ימים קבועים בשבוע')+o('n','מספר פעמים בשבוע')+'</select>';
+if(s.m==='n')r+='<input type="text" inputmode="numeric" aria-label="'+t('פעמים בשבוע')+'" value="'+(s.n||3)+'" style="width:52px;text-align:center" oninput="nSet(\''+x.id+'\',this.value)">';r+='</div>';
+if(s.m==='w'){r+='<div class="days">';for(var i=0;i<7;i++){var y=(s.d||[]).indexOf(i)>-1;r+='<button class="'+(y?'s':'')+'" aria-pressed="'+y+'" onclick="dayTog(\''+x.id+'\','+i+')">'+G[i]+'</button>'}r+='</div>'}return r}
+function habRows(c){var k=iso(cur);return S.habits.filter(function(h){return h.c===c&&due(h,cur)}).map(function(h){var on=isDone(h,k),n='<span class="nm"><bdi>'+esc(t(h.n))+'</bdi></span>',b='<span class="box">'+ic('ok')+'</span>',d=c==='d';
+return '<div class="'+(d?'tile':'row')+(on?' on':'')+(just===h.id?' just':'')+'"><button class="tog" aria-pressed="'+on+'" onclick="just=\''+h.id+'\';toggle(\''+h.id+'\')">'+(d?'<span class="tl">'+il(ik(h))+b+'</span>'+n.replace('</bdi>','</bdi>'+(badge(h)&&'<span>'+badge(h).replace('</span><','</span> <')+'</span>')):il(ik(h))+n+badge(h)+b)+'</button>'+(edit?del('delHabit(\''+h.id+'\')'):'')+'</div>'}).join('')}
+function cnt(c){var k=iso(cur),a=S.habits.filter(function(h){return h.c===c&&due(h,cur)});return a.filter(function(h){return isDone(h,k)}).length+'/'+a.length}
+function chart(){var N=14,D=[],c='',on=false,pv=0;for(var i=N-1;i>=0;i--){var d=new Date(cur);d.setDate(d.getDate()-i);D.push(d);var k=iso(d),p=pct(k);
+if(!i)c+='<i><b class="now1 '+lv(p)+'" id="nc" style="bottom:0;height:'+p*100+'%"></b></i>';
+else{if(S.log[k]&&!on){on=true;var y=new Date(d);y.setDate(y.getDate()-1);pv=pct(iso(y))}c+=on?'<i><b class="'+lv(p)+(p<pv?' dn':'')+'" style="bottom:'+Math.min(p,pv)*100+'%;height:'+Math.abs(p-pv)*100+'%"></b></i>':'<i></i>';pv=p}}
+var f=function(d){return d.getDate()+'.'+(d.getMonth()+1)};
+return '<div class="chart" aria-hidden="true"><div class="plot">'+[1,.6,0].map(function(g){return '<div class="g'+(g===.6?' k':'')+'" style="top:'+(1-g)*100+'%"><span>'+Math.round(g*100)+'%</span></div>'}).join('')+'<div class="cs">'+c+'</div></div><div class="ax"><span>'+f(D[0])+'</span><span>'+f(D[7])+'</span><span>'+f(D[13])+'</span></div></div>'+legend()+(on?'<p class="cap">כל נר הוא יום: מלא בעלייה, חלול בירידה. הנר האחרון הוא היום הנבחר.</p>':'')}
+function newHabit(){return sec('הרגל חדש','','<div class="add"><input type="text" id="hn" placeholder="שם ההרגל"><select id="hc"><option value="d">יומי</option><option value="t">מסחר</option></select></div><button class="btn wide" onclick="addHabit()">הוספת הרגל</button>')}
+function today(){var k=iso(cur),l=get(k),p=pct(k),dd=S.habits.filter(function(h){return due(h,cur)}),dn=dd.filter(function(h){return isDone(h,k)}).length,isT=k===iso(new Date());
+var ds=cur.toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'}),wd=cur.toLocaleDateString(LOC(),{weekday:'long'});
+var msg=t(p>=1?'יום מושלם. כל ההרגלים הושלמו.':p>=.6?'יום חזק. ממשיכים בקצב.':p>0?'התחלה טובה, כל סימון הוא התקדמות.':'יום חדש, אפשר להתחיל מדבר אחד קטן.');
+var y=new Date(cur);y.setDate(y.getDate()-1);var yk=iso(y),df=Math.round(p*100)-Math.round(pct(yk)*100);
+var h=head(wd+(isT?', '+t('היום'):''),ds,'shift','יום קודם','יום הבא')+'<div class="hero">';
+h+='<div class="now"><span class="m big '+lv(p)+'"><span id="pn">'+Math.round(p*100)+'</span><small>%</small></span><div><b class="x">'+dn+' '+t('מתוך')+' '+dd.length+' '+t('הושלמו')+'</b>'+(S.log[yk]?m((df>0?'+':df<0?'−':'')+Math.abs(df)+'%')+' '+t('מול אתמול'):'')+'</div></div><p class="msg">'+msg+'</p>'+chart()+'</div>';
+h+=goalsCard();
+h+=sec('איך אני מרגיש היום?','','<div class="mood">'+MD.map(function(e,i){return '<button class="'+(l.mood===i+1?'s':'')+'" aria-pressed="'+(l.mood===i+1)+'" onclick="setMood('+(i+1)+')">'+il('f'+i)+'<span>'+e+'</span></button>'}).join('')+'</div>');
+h+=sec('הרגלים יומיים','<span style="display:flex;gap:16px;align-items:baseline"><button onclick="edit=!edit;render()">'+(edit?'סיום':'עריכה')+'</button>'+m(cnt('d'))+'</span>','<div class="tiles">'+habRows('d')+'</div>');
+h+=sec('מנטליות מסחר',m(cnt('t')),'<p class="lead">'+(L()?TE:T)[dayIdx(cur)%T.length]+'</p>'+C(habRows('t')));
+h+=sec('שאלת רפלקציה','','<p class="ask">'+(L()?QE:Q)[dayIdx(cur)%Q.length]+'</p><textarea aria-label="'+t('שאלת רפלקציה')+'" placeholder="התשובה שלי…" oninput="rf(this.value)">'+esc(l.rf||'')+'</textarea>');
+h+=sec('ניצחונות היום',l.wins.length?m(l.wins.length):'',(l.wins.length?'<div class="card">':'')+l.wins.map(function(w,i){return '<div class="win">'+il('flag')+'<span><bdi>'+esc(w)+'</bdi></span>'+del('delWin(\''+k+'\','+i+')')+'</div>'}).join('')+(l.wins.length?'</div>':'')+'<div class="add"><input type="text" id="wi" placeholder="למשל: עמדתי בתוכנית" onkeydown="if(event.key===\'Enter\')addWin()"><button class="btn" onclick="addWin()">הוספה</button></div>');
+h+=sec('הערות','','<textarea aria-label="'+t('הערות')+'" placeholder="מחשבות, לקחים, מה לשפר מחר…" oninput="note(this.value)">'+esc(l.note)+'</textarea>');
+return h+(edit?newHabit():'')}
+function hist(){var y=mo.getFullYear(),mm=mo.getMonth(),first=new Date(y,mm,1),n=new Date(y,mm+1,0).getDate(),now=iso(new Date());
+var h=head(mo.toLocaleDateString(LOC(),{month:'long',year:'numeric'}),'לחיצה על יום פותחת אותו','mshift','חודש קודם','חודש הבא')+'<div class="cal">';
+G.forEach(function(g){h+='<small>'+g+'</small>'});for(var i=0;i<first.getDay();i++)h+='<span></span>';
+for(var d=1;d<=n;d++){var k=iso(new Date(y,mm,d)),p=pct(k),l=S.log[k];
+h+='<button class="d '+lv(p)+(k===now?' t':'')+'" style="'+(p>0?'background:color-mix(in oklab,var(--c) '+Math.round(30+p*25)+'%,var(--card))':'')+'" onclick="pick(\''+k+'\')"><span>'+d+'</span>'+(l&&l.wins.length?'<b class="tri"></b>':'')+'</button>'}
+return h+'</div>'+legend()+'<p class="cap">הצבע מציין את אחוז ההשלמה באותו יום. המשולש מסמן יום עם ניצחון.</p>'}
+function wins(){var ks=Object.keys(S.log).filter(function(k){return S.log[k].wins.length}).sort().reverse(),c=0;ks.forEach(function(k){c+=S.log[k].wins.length});
+var h='<h1>ניצחונות</h1><div class="hero">';if(!ks.length)return h+'<div class="now"><span class="m big">0</span></div></div><p class="lead" style="margin-top:24px">עדיין אין ניצחונות. אפשר להוסיף את הראשון במסך היום.</p>';
+h+='<div class="now" style="justify-content:flex-start;align-items:baseline"><span class="m big">'+c+'</span><div>ניצחונות שתועדו</div></div></div>';
+ks.forEach(function(k){h+='<p class="day">'+kd(k).toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})+'</p>'+C(S.log[k].wins.map(function(w){return '<div class="win">'+il('flag')+'<span><bdi>'+esc(w)+'</bdi></span></div>'}).join(''))});return h}
+function stats(){var st=0,i=0,good=function(k){return pct(k)>=.6};
+if(!good(iso(ago(0))))i=1;while(i<400&&good(iso(ago(i)))){st++;i++}
+var a30=0,w30=0,cn={},dc={};S.habits.forEach(function(h){cn[h.id]=0;dc[h.id]=0});
+for(var j=0;j<30;j++){var k=iso(ago(j)),l=S.log[k];a30+=pct(k);S.habits.forEach(function(h){if(due(h,ago(j)))dc[h.id]++;if(isDone(h,k))cn[h.id]++});if(l)w30+=l.wins.length}
+var a=0,b=0;S.habits.forEach(function(h){if(h.c==='t'){a+=cn[h.id];b+=dc[h.id]}});
+var B=function(v,s,p){return '<div><b class="m'+(p==null?'':' x '+lv(p))+'">'+v+'</b><span>'+s+'</span></div>'};
+var h='<h1>התקדמות</h1><div class="hero"><div class="now" style="justify-content:flex-start"><span class="m big">'+st+'</span><div style="text-align:start"><b class="x">'+(st===1?'יום אחד':'ימים')+'</b><span>ברצף, 60% ומעלה</span></div></div><div class="trio">'+B(Math.round(a30/30*100)+'%','ממוצע, 30 ימים',a30/30)+B((b?Math.round(a/b*100):0)+'%','משמעת מסחר',b?a/b:0)+B(w30,'ניצחונות, 30 ימים')+'</div></div>';
+var bs='<div class="bars">';for(var q=6;q>=0;q--){var d=ago(q),p=pct(iso(d));bs+='<div class="bar'+(q?'':' n')+' '+lv(p)+'"><div>'+(p?Math.round(p*100):'')+'<i style="height:'+p*100+'px"></i></div>'+G[d.getDay()]+'</div>'}
+h+=sec('7 הימים האחרונים','',C(bs+'</div>')+legend());
+h+=sec('לפי הרגל (30 ימים)','',C(S.habits.map(function(x){return '<div class="hb"><div><bdi>'+esc(t(x.n))+'</bdi>'+m(cn[x.id]+'/'+dc[x.id])+'</div>'+bar(dc[x.id]?Math.min(1,cn[x.id]/dc[x.id]):0)+'</div>'}).join('')));
+return h+sec('רעיונות מנטליים לשוק ההון','','<ul class="card rules">'+RU.map(function(r){return '<li>'+t(r).replace(/^• /,'').replace(/\.$/,'')+'</li>'}).join('')+'</ul>')}
+var RU=['• כלל שני ההפסדים: אחרי שניים רצופים עוצרים.','• הגבלת הפסד יומי שנקבעה מראש, ומכבדים אותה.','• כתיבת סיבת הכניסה לפני הלחיצה על הכפתור.','• דירוג איכות ביצוע (1 עד 5) לכל עסקה, בנפרד מהרווח.','• לא מסתכלים על הרווח והפסד בזמן אמת בעסקה פתוחה.','• שגרת פתיחה: נשימות, סקירת תוכנית, בדיקת מצב רוח.'];
+var ACC=['#2F7D62','#4A5568','#6B5B95','#A0522D','#8A6D1F'],SYS=matchMedia('(prefers-color-scheme:dark)');
+function theme(){return S.set.theme==='auto'?(SYS.matches?'dark':'light'):S.set.theme}
+function sync(){var r=document.documentElement;if(r.getAttribute('data-theme')!==theme())r.setAttribute('data-theme',theme());r.style.colorScheme=theme()}
+SYS.addEventListener('change',function(){sync();if(tab==='set')render()});
+document.addEventListener('visibilitychange',sync);
+new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function applySet(){var r=document.documentElement,s=S.set;r.lang=s.lang;r.dir=L()?'ltr':'rtl';G=L()?['S','M','T','W','T','F','S']:['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+LV.forEach(function(c,i){s.lv&&s.lv[i]?r.style.setProperty('--c'+(i+1),s.lv[i]):r.style.removeProperty('--c'+(i+1))});
+sync();
+if(s.acc){var c=[1,3,5].map(function(i){var v=parseInt(s.acc.substr(i,2),16)/255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});r.style.setProperty('--acc',s.acc);r.style.setProperty('--on',.2126*c[0]+.7152*c[1]+.0722*c[2]>.18?'#111':'#fff')}else{['--acc','--hero','--upc'].forEach(function(k){r.style.removeProperty(k)});r.style.removeProperty('--on')}}
+function goalsCard(){if(!S.goals.length)return '';return sec('יעדים','',C(S.goals.map(function(g){var b=function(d,i){return '<button class="nav" aria-label="'+(d>0?'+1':'-1')+'" onclick="gAdj(\''+g.id+'\','+d+')">'+ic(i)+'</button>'};return '<div class="hb"><div><bdi>'+esc(g.t)+'</bdi><span class="step">'+b(-1,'minus')+m(g.c+'/'+g.n)+(g.u?'&nbsp;<bdi class="lb">'+esc(g.u)+'</bdi>':'')+b(1,'plus')+'</span></div>'+bar(Math.min(1,g.n?g.c/g.n:0))+'</div>'}).join('')))}
+function setv(){var s=S.set,B=function(k,v,l){return '<button class="'+(s[k]===v?'s':'')+'" aria-pressed="'+(s[k]===v)+'" onclick="setS(\''+k+'\',\''+v+'\')">'+l+'</button>'},I=function(g,f,v,ph){return '<input type="text" aria-label="'+t(ph)+'" placeholder="'+ph+'" value="'+esc(v)+'" oninput="gEd(\''+g.id+'\',\''+f+'\',this.value)">'};
+var h='<h1>הגדרות</h1>'+sec('שפה','','<div class="seg">'+B('lang','he','עברית')+B('lang','en','English')+'</div>')+sec('מצב תצוגה','','<div class="seg">'+B('theme','auto','לפי האייפון')+B('theme','light','בהיר')+B('theme','dark','כהה')+'</div>');
+h+=sec('צבע ראשי','','<div class="sws">'+ACC.map(function(c){return '<button class="sw'+(s.acc===c?' s':'')+'" aria-label="'+c+'" style="background:'+c+'" onclick="setS(\'acc\',\''+c+'\')"></button>'}).join('')+'<input type="color" aria-label="'+t('צבע ראשי')+'" value="'+(s.acc||(theme()==='dark'?'#EDEDEF':'#24282D'))+'" onchange="setS(\'acc\',this.value)"><button class="btn g2" onclick="setS(\'acc\',\'\')">ברירת מחדל</button></div>');
+h+=sec('צבעים לפי אחוז','',C(LN.map(function(n,i){return '<div class="lvr l'+(i+1)+'"><i></i><span>'+t(n==='נמוך'?'אחוז נמוך':n)+'<small>'+m(LR[i])+'</small></span><input type="color" aria-label="'+t(n==='נמוך'?'אחוז נמוך':n)+'" value="'+(s.lv&&s.lv[i]||getComputedStyle(document.documentElement).getPropertyValue('--c'+(i+1)).trim())+'" onchange="setLv('+i+',this.value)"></div>'}).join(''))+'<button class="btn g2 wide" onclick="rstLv()">חזרה לצבעי ברירת המחדל</button>');
+h+=sec('יעדים אישיים','',(S.goals.length?'<div class="card">':'')+S.goals.map(function(g){return '<div class="ed"><div class="cols">'+I(g,'t',g.t,'כותרת היעד')+del('gDel(\''+g.id+'\')')+'</div><p class="cap">נוכחי / יעד / יחידה</p><div class="cols">'+I(g,'c',g.c,'נוכחי')+I(g,'n',g.n,'יעד')+I(g,'u',g.u||'','יחידה')+'</div></div>'}).join('')+(S.goals.length?'</div>':'')+'<div class="add"><input type="text" id="gt" placeholder="כותרת היעד"><input type="text" id="gn" inputmode="numeric" placeholder="יעד" style="width:68px;flex:none"><input type="text" id="gu" placeholder="יחידה" style="width:84px;flex:none"></div><button class="btn wide" onclick="addGoal()">הוספת יעד</button>');
+h+=sec('הרגלים','','<p class="cap" style="margin:-8px 0 12px">שם, אייקון, קטגוריה ותדירות</p>'+C(S.habits.map(function(x){return '<div class="ed"><div class="cols"><button class="pk" aria-label="'+t('בחירת אייקון')+'" aria-expanded="'+(pk===x.id)+'" onclick="pk=pk===\''+x.id+'\'?null:\''+x.id+'\';render()">'+il(ik(x))+'</button><input type="text" aria-label="'+t('שם ההרגל')+'" value="'+esc(t(x.n))+'" oninput="hEd(\''+x.id+'\',\'n\',this.value)"><select onchange="hEd(\''+x.id+'\',\'c\',this.value);render()"><option value="d"'+(x.c==='d'?' selected':'')+'>יומי</option><option value="t"'+(x.c==='t'?' selected':'')+'>מסחר</option></select>'+del('delHabit(\''+x.id+'\')')+'</div>'+(pk===x.id?'<div class="pick">'+Object.keys(IL).filter(function(n){return !/^f\d/.test(n)}).map(function(n){return '<button class="'+(ik(x)===n?'s':'')+'" aria-label="'+n+'" onclick="setIc(\''+x.id+'\',\''+n+'\')">'+il(n)+'</button>'}).join('')+'</div>':'')+sched(x)+'</div>'}).join('')));
+return h+newHabit()}
+function go(x){tab=x;render();window.scrollTo(0,0)}
+var just=null,seen={};
+function live(){var e=document.getElementById('pn');if(!e)return;var k=iso(cur),p=pct(k),o=seen.k===k?seen.p:p;seen={k:k,p:p};if(o===p||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var c=document.getElementById('nc'),s=performance.now();if(p&&c.animate)c.animate([{transform:'scaleY('+o/p+')'},{transform:'none'}],{duration:450,easing:'cubic-bezier(.22,1,.36,1)'});
+(function f(n){var x=Math.min(1,Math.max(0,(n-s)/450));x=1-Math.pow(1-x,3);e.textContent=Math.round((o+(p-o)*x)*100);if(x<1&&e.isConnected)requestAnimationFrame(f)})(s)}
+var TB=['today','hist','wins','stats','set'],was=0;
+function slide(){var e=document.getElementById('pill'),n=TB.indexOf(tab),d=(was-n)*100*(L()?1:-1);was=n;if(!d||!e.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;e.animate([{transform:'translateX('+d+'%)'},{transform:'translateX('+d*.4+'%) scale(1.12,.94)',offset:.4},{transform:'none'}],{duration:380,easing:'cubic-bezier(.22,1,.36,1)'})}
+function render(){document.body.setAttribute('data-tab',tab);document.getElementById('app').innerHTML=tab==='today'?today():tab==='hist'?hist():tab==='wins'?wins():tab==='stats'?stats():setv();
+document.getElementById('tabs').innerHTML='<div><i id="pill" style="--x:'+TB.indexOf(tab)+'"></i>'+[['today','היום'],['hist','יומן'],['wins','ניצחונות'],['stats','סטטיסטיקה'],['set','הגדרות']].map(function(x){return '<button class="'+(tab===x[0]?'a':'')+'"'+(tab===x[0]?' aria-current="page"':'')+' onclick="go(\''+x[0]+'\')">'+ic(x[0])+x[1]+'</button>'}).join('')+'</div>';tr();live();slide();just=null}
+applySet();render();
+(function(){var w=document.getElementById('wall').children,s=scrollY,run=false,still=matchMedia('(prefers-reduced-motion:reduce)');
+function put(){var a=s/420;for(var i=0;i<w.length;i++){var f=a*(1+i*.13)+i*1.9;w[i].style.transform='translate3d('+(Math.cos(f)*44).toFixed(2)+'vw,'+(Math.sin(f*.8+i)*46).toFixed(2)+'vh,0)';w[i].style.opacity=(.55+.45*Math.sin(a*1.1+i*2.2)).toFixed(3)}}
+function step(){var d=scrollY-s;s+=d*.14;if(Math.abs(d)<.5){s=scrollY;run=false}put();if(run)requestAnimationFrame(step)}
+put();addEventListener('scroll',function(){if(!run&&!still.matches){run=true;requestAnimationFrame(step)}},{passive:true})})();
+/* כניסה, נעילה וחשבון */
+Object.assign(EN,{'חשבון':'Account','נעילה עם Face ID':'Lock with Face ID','היומן יינעל בכל פתיחה':'The journal locks every time it opens','התנתקות':'Sign out','נשמר בענן':'Saved to the cloud','שומר…':'Saving…','אין חיבור, השמירה תושלם כשהרשת תחזור':'Offline, saving will finish when you reconnect','השמירה בענן נכשלה':'Cloud save failed','מתחבר…':'Connecting…'});
+var LS={g:function(k){try{return localStorage.getItem(k)}catch(e){return null}},s:function(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+var root=document.documentElement,gate=document.getElementById('gate'),CL={status:'מתחבר…',email:LS.g('pj1mail')||''},gmode='',hidAt=0;
+function showGate(mode,err){gmode=mode;root.classList.add('gated');var lock=mode==='lock';
+gate.innerHTML='<div class="panel"><div class="ico">'+document.getElementById('logo').innerHTML+'</div><h1>'+(L()?(lock?'Journal locked':'Progress journal'):(lock?'היומן נעול':'יומן התקדמות'))+'</h1><p>'+(L()?(lock?'Open with Face ID':'Your habits, wins and trading discipline in one place'):(lock?'הפתיחה עם Face ID':'ההרגלים, הניצחונות ומשמעת המסחר שלך במקום אחד'))+'</p><button class="btn go" id="ggo"'+(!lock&&!CL.login?' disabled':'')+'>'+(L()?(lock?'Open journal':'Sign in with Google'):(lock?'פתיחת היומן':'התחברות עם Google'))+'</button>'+(lock?'<button class="alt" id="galt">'+(L()?'Use Google account':'כניסה עם חשבון Google')+'</button>':'')+'<p class="err" id="gerr" role="alert">'+(err||'')+'</p></div>';
+document.getElementById('ggo').onclick=lock?unlock:signIn;if(lock)document.getElementById('galt').onclick=signIn}
+function gerr(m){var e=document.getElementById('gerr');if(e)e.textContent=m}
+function openApp(){gmode='';root.classList.remove('gated');render()}
+function signIn(){if(!CL.login){gerr('אין חיבור לרשת. כדאי לנסות שוב בעוד רגע.');return}gerr('');CL.login()}
+function b64(b){return btoa(String.fromCharCode.apply(null,new Uint8Array(b)))}
+function unb(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+function rnd(n){return crypto.getRandomValues(new Uint8Array(n))}
+var busy=false;
+function unlock(ev){if(busy)return;busy=true;navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:unb(LS.g('pj1lock')),transports:['internal']}],userVerification:'required',timeout:60000}}).then(function(){if(gmode==='lock')openApp()}).catch(function(){if(ev&&ev.type)gerr('הזיהוי לא הצליח. אפשר לנסות שוב או להיכנס עם Google.')}).then(function(){busy=false})}
+function togLock(){if(LS.g('pj1lock')){LS.s('pj1lock',null);render();return}
+if(!window.PublicKeyCredential){alert('המכשיר או הדפדפן לא תומכים בנעילה עם Face ID');return}
+navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'יומן התקדמות'},user:{id:rnd(16),name:CL.email||'journal',displayName:'יומן התקדמות'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},attestation:'none',timeout:60000}}).then(function(c){LS.s('pj1lock',b64(c.rawId));render()}).catch(function(){alert('הנעילה לא הופעלה. אפשר לנסות שוב.')})}
+var setv0=setv;setv=function(){var on=!!LS.g('pj1lock');return setv0().replace('<h1>הגדרות</h1>',function(h){return h+sec('חשבון','',C('<div class="acr"><span><bdi>'+esc(CL.email)+'</bdi><small id="cst">'+t(CL.status)+'</small></span></div><div class="acr"><span>'+t('נעילה עם Face ID')+'<small>'+t('היומן יינעל בכל פתיחה')+'</small></span><button class="sww'+(on?' s':'')+'" role="switch" aria-checked="'+on+'" aria-label="'+t('נעילה עם Face ID')+'" onclick="togLock()"></button></div>')+'<button class="btn g2 wide" onclick="CL.logout&&CL.logout()">התנתקות</button>')})};
+function setStatus(s){CL.status=s;var e=document.getElementById('cst');if(e)e.textContent=t(s)}
+document.addEventListener('visibilitychange',function(){if(document.hidden)hidAt=Date.now();else if(LS.g('pj1lock')&&!gmode&&hidAt&&Date.now()-hidAt>60000){showGate('lock');unlock()}});
+if(!LS.g('pj1uid'))showGate('login');else if(LS.g('pj1lock')){showGate('lock');unlock()}else openApp();
+</script>
+<script type="module">
+import{initializeApp}from'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+import{getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut}from'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import{getFirestore,collection,doc,setDoc,onSnapshot}from'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+const firebaseConfig = {
+  apiKey: "AIzaSyBhN1ApL0wxy814IqWfAgB9SntZNIb4hos",
+  authDomain: "progress-journal-33d3c.firebaseapp.com",
+  projectId: "progress-journal-33d3c",
+  storageBucket: "progress-journal-33d3c.firebasestorage.app",
+  messagingSenderId: "523219115663",
+  appId: "1:523219115663:web:9f9402d9fe315e7ac7dafa"
+};
+
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let uid=null,ready=false,stop=null,timer=0,later=false,sent={},base=read('pj1base');
+function read(k){try{return JSON.parse(LS.g(k))||{}}catch(e){return{}}}
+const keep=()=>LS.s('pj1base',JSON.stringify(base));
+const local=()=>{const o={main:JSON.stringify({habits:S.habits,goals:S.goals,set:S.set})};for(const k in S.log)o['d_'+k]=JSON.stringify(S.log[k]);return o};
+const dirty=()=>{const c=local();return Object.keys(c).filter(k=>c[k]!==base[k])};
+const save0=window.save;
+window.save=function(){save0();if(uid){clearTimeout(timer);timer=setTimeout(push,700)}};
+function push(){clearTimeout(timer);if(!uid||!ready)return Promise.resolve();
+  const c=local(),u=uid,list=dirty().filter(k=>sent[k]!==c[k]);
+  if(!list.length)return Promise.resolve();
+  setStatus(navigator.onLine?'שומר…':'אין חיבור, השמירה תושלם כשהרשת תחזור');
+  return Promise.all(list.map(k=>{const v=sent[k]=c[k];return setDoc(doc(db,'users',u,'journal',k),{v,t:Date.now()}).then(()=>{if(uid!==u)return;base[k]=v;if(sent[k]===v)delete sent[k];keep()})}))
+    .then(()=>{if(!dirty().length)setStatus('נשמר בענן')}).catch(e=>{sent={};console.error(e);setStatus('השמירה בענן נכשלה')})}
+const union=(a,b)=>a.concat(b.filter(x=>!a.includes(x)));
+function put(k,v){const o=JSON.parse(v);if(k==='main'){S.habits=o.habits;S.goals=o.goals||[];S.set=o.set}else S.log[k.slice(2)]=o}
+function merge(k,l,r,known){const a=JSON.parse(l),b=JSON.parse(r);
+  if(k==='main'){if(known)return l;const h=b.habits.map(x=>x.id),g=b.goals.map(x=>x.id);return JSON.stringify({habits:b.habits.concat(a.habits.filter(x=>x.id[0]==='x'&&!h.includes(x.id))),goals:b.goals.concat(a.goals.filter(x=>!g.includes(x.id))),set:b.set})}
+  const txt=f=>{const x=a[f]||'',y=b[f]||'';return x.includes(y)?x:y.includes(x)?y:y+'\n'+x};
+  return JSON.stringify({...b,done:union(b.done,a.done),mood:a.mood||b.mood,wins:union(b.wins,a.wins),note:txt('note'),rf:txt('rf')})}
+const typing=()=>{const e=document.activeElement;return e&&/INPUT|TEXTAREA|SELECT/.test(e.tagName)&&document.getElementById('app').contains(e)};
+function refresh(){if(typing()){later=true;const ta=document.querySelectorAll('#app textarea');if(tab==='today'&&ta.length===2){const l=get(iso(cur));[l.rf,l.note].forEach((x,i)=>{if(ta[i].value!==(x||''))ta[i].value=x||''})}return}later=false;applySet();if(!gmode)render()}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(later)refresh()},50));
+function listen(){stop=onSnapshot(collection(db,'users',uid,'journal'),snap=>{
+  const c=local();let ch=false;
+  snap.docChanges().forEach(x=>{if(x.type==='removed'||x.doc.metadata.hasPendingWrites)return;
+    const k=x.doc.id,v=x.doc.data().v,l=c[k];
+    if(l===v||v===sent[k]){base[k]=v;return}
+    const known=base[k]!==undefined;
+    if(v===base[k])return;
+    const nv=l===undefined||(known&&l===base[k])?v:merge(k,l,v,known);
+    base[k]=v;if(nv!==l){put(k,nv);ch=true}});
+  if(!snap.metadata.fromCache)ready=true;
+  keep();if(ch){save0();refresh()}
+  if(ready){if(dirty().length)push();else setStatus('נשמר בענן')}
+},e=>{console.error(e);setStatus('השמירה בענן נכשלה')})}
+CL.login=()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+  signInWithPopup(auth,p).then(r=>enter(r.user,true)).catch(e=>{const c=e.code||'';if(/popup-closed|cancelled-popup/.test(c))return;
+    gerr(c==='auth/unauthorized-domain'?'כתובת האתר עוד לא אושרה ב־Firebase: '+location.hostname:c==='auth/popup-blocked'?'חלון ההתחברות נחסם. כדאי לפתוח את האתר ב־Safari ולנסות שוב.':'ההתחברות לא הצליחה ('+(c||'שגיאה')+')')})};
+function enter(u,fresh){
+  if(uid!==u.uid){const old=LS.g('pj1uid');
+    if(old&&old!==u.uid){['pj1','pj1base','pj1lock'].forEach(k=>LS.s(k,null));LS.s('pj1uid',u.uid);LS.s('pj1mail',u.email||'');location.reload();return}
+    if(stop)stop();uid=u.uid;ready=false;LS.s('pj1uid',uid);CL.email=u.email||'';LS.s('pj1mail',CL.email);listen()}
+  if(gmode==='login'||(fresh&&gmode))openApp()}
+CL.logout=async()=>{await Promise.race([push(),new Promise(r=>setTimeout(r,4000))]);
+  if(!confirm(dirty().length?'יש שינויים שעוד לא נשמרו בענן. התנתקות תמחק אותם. להתנתק?':'להתנתק מהיומן במכשיר הזה? הנתונים נשארים בענן.'))return;
+  if(stop)stop();uid=null;await signOut(auth);['pj1','pj1base','pj1lock','pj1uid','pj1mail'].forEach(k=>LS.s(k,null));location.reload()};
+addEventListener('offline',()=>setStatus('אין חיבור, השמירה תושלם כשהרשת תחזור'));
+addEventListener('online',()=>{if(dirty().length)push();else setStatus('נשמר בענן')});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)push()});
+if(gmode==='login')showGate('login');
+onAuthStateChanged(auth,u=>{if(u)enter(u);else if(LS.g('pj1uid'))showGate('login')});
+</script>
+</body>
+</html>
